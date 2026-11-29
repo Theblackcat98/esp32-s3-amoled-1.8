@@ -27,7 +27,7 @@ Full-duplex realtime voice agent and Board Support Package (BSP) for the **Waves
 | **Buttons** | `BOOT` (`GPIO0`, active-low) + `PWR` (via `AXP2101`) | Side physical buttons |
 
 > **Important V2 Hardware Notes**
-> - **V2 vs V1:** Your unit is hardware **V2** (`CO5300` display + `CST820` touch), not V1 (`SH8601` + `FT3168`).
+> - **V2 vs V1:** This project targets hardware **V2** (`CO5300` display + `CST820` touch), not V1 (`SH8601` + `FT3168`). Check which revision you have before flashing.
 > - **Column Offset & Even Rounding:** `CO5300` at `368×448` requires `col_offset1 = 16` and 2-pixel aligned partial flush coordinates (`lvglRounderCb` in `src/main.cpp`).
 > - **Non-blocking USB CDC:** `Serial.setTxTimeoutMs(0)` is set at boot so battery-powered operation never stalls waiting for a host serial monitor.
 
@@ -89,6 +89,8 @@ gcc -Wall -Wextra -Werror -O2 -I firmware/main/audio \
 # Launch live LFM3-Audio-2B server on LAN (manual GPU run)
 ./server/run-llama-server.sh
 ```
+
+`run-llama-server.sh` is configured through environment variables: `MODELS_ROOT` (directory holding `lfm3/` and a `llama.cpp` build; the default is a path on the author's machine, so set it), `MODEL_DIR`, `MODEL_FILE`, `MMPROJ_FILE`, `LLAMA_BIN` (directory containing the `llama-server` binary), `PORT` (default `8082`), `API_KEY` (optional; set it if the server is reachable from the LAN) and `HOST` (default `0.0.0.0`, which exposes the server to the whole LAN; use `127.0.0.1` to keep it local).
 
 ### 3. On-Device Volume, Button Remapping & High-Volume Echo Guard
 

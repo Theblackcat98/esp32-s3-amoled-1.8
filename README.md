@@ -10,6 +10,19 @@ Full-duplex realtime voice agent and Board Support Package (BSP) for the **Waves
 - `harness/` — Phase 2 LAN Agent Harness boundary specification (`harness/README.md`).
 - `src/` + `include/` + `platformio.ini` — Root Arduino + LVGL 8.4 V2 hardware diagnostic starter.
 
+## Screens
+
+The LVGL 9 Editorial Teleprompter UI on the 368 × 448 AMOLED — one image per screen, rendered at 2× (736 × 896):
+
+| | | |
+| --- | --- | --- |
+| ![Boot — joining Wi-Fi](docs/images/01-boot-wifi.png) | ![Ready](docs/images/02-ready.png) | ![Listening](docs/images/03-listening.png) |
+| **Boot / Wi-Fi** — joining the 2.4 GHz network | **Ready** — idle hero, tap Start Talking | **Listening** — full-duplex AEC live |
+| ![Conversation](docs/images/04-conversation.png) | ![Tool calling](docs/images/05-tool-calling.png) | ![Tool permission](docs/images/08-tool-confirm.png) |
+| **Conversation** — teleprompter transcript while Ember speaks | **Tool calling** — harness tool progress banner | **Tool permission** — Allow / Deny modal (`door_unlock` example from `docs/protocol.md`) |
+| ![Settings — Audio & Guard](docs/images/06-settings-audio.png) | ![Settings — Buttons](docs/images/07-settings-buttons.png) | ![Powering off](docs/images/09-powering-off.png) |
+| **Settings · Audio & Guard** — volume, echo guard, shield threshold | **Settings · Buttons** — hardware button remapping | **Powering off** — shutdown notice |
+
 ## Hardware Specifications (Revision V2)
 
 | Subsystem | Part / Interface | Pins / Address |
